@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theme Customizer</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        transition: all 0.4s ease;
+        background-color: #fff;
+        color: #000;
+        font-size: 16px;
+        margin: 20px;
+    }
+
+    .highlight {
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 6px;
+        background-color: #f0f0f0;
+        transition: all 0.4s ease;
+    }
+
+    button, select {
+        margin: 5px;
+        padding: 10px 20px;
+        border-radius: 5px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    button:hover, select:hover {
+        transform: scale(1.05);
+    }
+
+    /* Theme Classes */
+    .theme-light { background-color: #fff; color: #000; }
+    .theme-dark { background-color: #1e1e1e; color: #f0f0f0; }
+    .theme-blue { background-color: #e0f0ff; color: #003366; }
+    .theme-green { background-color: #e0ffe0; color: #006600; }
+    .theme-red { background-color: #ffe0e0; color: #660000; }
+
+    /* Highlight adjustments per theme */
+    .theme-dark .highlight { background-color: #333; }
+    .theme-blue .highlight { background-color: #cce6ff; }
+    .theme-green .highlight { background-color: #ccffcc; }
+    .theme-red .highlight { background-color: #ffcccc; }
+
+</style>
+</head>
+<body>
+
+<h1 class="highlight">Theme Customizer</h1>
+<p class="highlight">Select a theme and adjust font size. Changes are saved permanently.</p>
+
+<label for="theme-select">Choose Theme:</label>
+<select id="theme-select">
+    <option value="theme-light">Light</option>
+    <option value="theme-dark">Dark</option>
+    <option value="theme-blue">Blue</option>
+    <option value="theme-green">Green</option>
+    <option value="theme-red">Red</option>
+</select>
+
+<button id="increase-font">Increase Font Size</button>
+<button id="decrease-font">Decrease Font Size</button>
+<button id="reset-font">Reset Font Size</button>
+
+<div class="highlight">Highlight box 1</div>
+<div class="highlight">Highlight box 2</div>
+<div class="highlight">Highlight box 3</div>
+
+<script>
+    // Elements
+    const themeSelect = document.getElementById('theme-select');
+    const increaseFont = document.getElementById('increase-font');
+    const decreaseFont = document.getElementById('decrease-font');
+    const resetFont = document.getElementById('reset-font');
+    const body = document.querySelector('body');
+    const highlights = document.querySelectorAll('.highlight');
+
+    // Load saved theme and font size
+    const savedTheme = localStorage.getItem('theme') || 'theme-light';
+    body.classList.add(savedTheme);
+    themeSelect.value = savedTheme;
+
+    const savedFontSize = localStorage.getItem('fontSize') || '16px';
+    body.style.fontSize = savedFontSize;
+
+    // Change theme
+    themeSelect.addEventListener('change', () => {
+        body.classList.remove('theme-light','theme-dark','theme-blue','theme-green','theme-red');
+        body.classList.add(themeSelect.value);
+        localStorage.setItem('theme', themeSelect.value);
+    });
+
+    // Increase font size
+    increaseFont.addEventListener('click', () => {
+        let currentSize = parseInt(window.getComputedStyle(body).fontSize);
+        currentSize += 2;
+        body.style.fontSize = currentSize + 'px';
+        localStorage.setItem('fontSize', body.style.fontSize);
+    });
+
+    // Decrease font size
+    decreaseFont.addEventListener('click', () => {
+        let currentSize = parseInt(window.getComputedStyle(body).fontSize);
+        currentSize -= 2;
+        body.style.fontSize = currentSize + 'px';
+        localStorage.setItem('fontSize', body.style.fontSize);
+    });
+
+    // Reset font size
+    resetFont.addEventListener('click', () => {
+        body.style.fontSize = '16px';
+        localStorage.setItem('fontSize', '16px');
+    });
+
+    // Optional: hover highlight preview
+    highlights.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            el.style.opacity = '0.8';
+        });
+        el.addEventListener('mouseleave', () => {
+            el.style.opacity = '1';
+        });
+    });
+</script>
+
+</body>
+</html>
